@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Vishal Nagar - Full-Stack Web and Mobile App Developer.">
+<title>Vishal Nagar | Developer Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+ --bg:#f5f1e9;--paper:#fffdf8;--ink:#29251f;--brown:#795b42;
+ --muted:#8b8175;--line:#e6ded2;--soft:#eee6da;--dark:#30271f;
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.7}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,90%);margin:auto}
+
+header{position:sticky;top:0;z-index:100;background:rgba(245,241,233,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Manrope;font-size:23px;font-weight:800;letter-spacing:-1.5px}
+.logo span{color:var(--brown)}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:700}
+.nav-links a:hover{color:var(--brown)}
+.nav-button{background:var(--dark);color:white;padding:11px 21px;border-radius:30px}
+.menu-toggle{display:none;border:0;background:none;font-size:23px;color:var(--ink);cursor:pointer}
+
+.hero{padding:100px 0 110px;display:grid;grid-template-columns:1.25fr .75fr;gap:65px;align-items:center}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--brown);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.kicker:before{content:"";width:27px;height:1px;background:var(--brown)}
+.hero h1{font-family:Manrope;font-size:clamp(48px,7vw,83px);line-height:1.07;letter-spacing:-5px;margin:25px 0}
+.hero h1 em{font-style:normal;color:var(--brown)}
+.hero-description{font-size:16px;color:var(--muted);max-width:570px;line-height:1.9}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px;border-radius:30px;font-size:13px;font-weight:800;transition:.3s}
+.btn-dark{background:var(--dark);color:white}
+.btn-dark:hover{background:var(--brown);transform:translateY(-3px)}
+.btn-light{background:var(--paper);border:1px solid var(--line)}
+.btn-light:hover{border-color:var(--brown);transform:translateY(-3px)}
+.hero-art{min-height:430px;background:#e8dfd2;border-radius:180px 180px 25px 25px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(121,91,66,.25)}
+.hero-art:before{width:270px;height:270px}
+.hero-art:after{width:220px;height:220px}
+.art-content{position:relative;z-index:2;text-align:center}
+.art-monogram{font-family:Manrope;font-size:115px;font-weight:800;letter-spacing:-12px;color:var(--brown);line-height:1}
+.art-caption{font-size:10px;letter-spacing:4px;font-weight:800;color:var(--brown);margin-top:17px}
+.floating-tag{position:absolute;background:var(--paper);padding:12px 16px;border-radius:12px;box-shadow:0 10px 35px #59452b12;font-size:11px;font-weight:800;z-index:3}
+.tag-one{top:80px;left:15px}.tag-two{bottom:75px;right:10px}
+
+section{padding:95px 0}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:43px}
+.section-label{color:var(--brown);font-size:10px;letter-spacing:3px;font-weight:800;text-transform:uppercase}
+.section-title{font-family:Manrope;font-size:clamp(32px,4vw,49px);letter-spacing:-2px;line-height:1.2;margin-top:10px}
+.section-description{max-width:440px;color:var(--muted);font-size:14px}
+.intro-strip{background:var(--dark);color:white;padding:24px 0}
+.strip-content{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.strip-content span{font-size:11px;letter-spacing:1px;font-weight:700;color:#d9cabb}
+.strip-content i{color:#b89b7d;margin-right:8px}
+
+.about{background:var(--paper);border-block:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-copy p{color:var(--muted);font-size:15px;margin-top:17px}
+.about-panel{background:var(--bg);border:1px solid var(--line);padding:32px;border-radius:22px}
+.about-item{display:flex;gap:17px;padding:16px 0;border-bottom:1px solid var(--line)}
+.about-item:last-child{border:0}
+.about-icon{width:43px;height:43px;display:grid;place-items:center;background:var(--soft);color:var(--brown);border-radius:13px;flex-shrink:0}
+.about-item strong{font-size:14px;display:block}
+.about-item p{font-size:12px;color:var(--muted)}
+
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.service{padding:26px 21px;background:var(--paper);border:1px solid var(--line);border-radius:19px;transition:.3s}
+.service:hover{transform:translateY(-7px);border-color:#b9a48d;box-shadow:0 15px 35px #59452b0d}
+.service-icon{font-size:23px;color:var(--brown);margin-bottom:25px}
+.service h3{font-family:Manrope;font-size:16px;line-height:1.4}
+.service p{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.8}
+
+.projects{background:var(--paper);border-block:1px solid var(--line)}
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.project-card{border:1px solid var(--line);border-radius:23px;overflow:hidden;background:var(--bg);transition:.35s;min-width:0}
+.project-card:hover{transform:translateY(-5px);box-shadow:0 20px 45px #59452b12}
+.project-gallery{height:245px;display:flex;gap:10px;padding:13px;overflow-x:auto;scroll-snap-type:x mandatory;background:#e9dfd1}
+.project-gallery::-webkit-scrollbar{height:6px}
+.project-gallery::-webkit-scrollbar-thumb{background:#bca990;border-radius:20px}
+.gallery-link{height:100%;flex:0 0 78%;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#fffdf8;display:block}
+.gallery-link img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gallery-link:hover img{transform:scale(1.04)}
+.gallery-count{font-size:10px;color:var(--brown);font-weight:800;padding:0 18px 10px;background:var(--bg)}
+.project-info{padding:25px}
+.project-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.project-heading h3{font-family:Manrope;font-size:23px}
+.project-heading span{font-size:10px;color:var(--brown);font-weight:800;text-align:right}
+.project-info>p{font-size:13px;color:var(--muted);margin:12px 0 19px;min-height:65px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+.tags span{padding:6px 10px;background:var(--paper);border:1px solid var(--line);border-radius:30px;font-size:10px;font-weight:700}
+.project-action{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.project-action a{font-size:12px;font-weight:800;color:var(--brown)}
+.project-action a:hover{text-decoration:underline}
+.project-action .disabled{color:var(--muted);font-size:11px}
+.project-status{display:inline-block;padding:6px 10px;border-radius:20px;background:#e5eadf;color:#526747;font-size:10px;font-weight:800}
+
+.skills-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px}
+.skills-copy p{font-size:14px;color:var(--muted);margin-top:15px}
+.skill-groups{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.skill-group{padding:23px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+.skill-group h3{font-size:13px;margin-bottom:14px}
+.skill-pills{display:flex;flex-wrap:wrap;gap:8px}
+.skill-pills span{font-size:11px;padding:7px 10px;border-radius:8px;background:var(--soft);color:var(--brown);font-weight:700}
+
+.process{background:var(--paper);border-block:1px solid var(--line)}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.process-card{padding:27px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
+.process-num{font-family:Manrope;font-size:35px;font-weight:800;color:#b49c83}
+.process-card h3{font-family:Manrope;font-size:17px;margin:10px 0}
+.process-card p{font-size:12px;color:var(--muted)}
+
+.contact-wrap{background:var(--dark);color:white;border-radius:28px;padding:65px 30px;text-align:center;position:relative;overflow:hidden}
+.contact-wrap:before,.contact-wrap:after{content:"";position:absolute;border:1px solid #ffffff12;border-radius:50%;width:280px;height:280px}
+.contact-wrap:before{top:-180px;left:-100px}.contact-wrap:after{bottom:-200px;right:-100px}
+.contact-inner{position:relative;z-index:2}
+.contact-wrap .section-label{color:#c5a889}
+.contact-wrap h2{font-family:Manrope;font-size:clamp(32px,5vw,53px);line-height:1.2;margin:15px 0}
+.contact-wrap p{color:#c8bfb4;font-size:14px;max-width:530px;margin:0 auto 27px}
+.contact-wrap .btn{background:var(--bg);color:var(--dark)}
+.contact-note{font-size:10px!important;margin-top:16px!important}
+footer{padding:30px 0;text-align:center}
+.footer-social{display:flex;justify-content:center;gap:24px;margin-bottom:15px}
+.footer-social a{color:var(--brown);font-size:18px}
+footer p{font-size:11px;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr .8fr;gap:30px}
+ .services-grid{grid-template-columns:1fr 1fr}
+ .skills-layout{grid-template-columns:1fr;gap:35px}
+ .about-grid{gap:35px}
+}
+@media(max-width:650px){
+ nav{height:68px}.menu-toggle{display:block}
+ .nav-links{display:none;position:absolute;top:68px;left:0;width:100%;background:var(--paper);padding:22px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:20px}
+ .nav-links.open{display:flex}.nav-links a{display:block!important}
+ .hero{grid-template-columns:1fr;padding:65px 0 75px}
+ .hero h1{letter-spacing:-3px}
+ .hero-art{min-height:310px;max-width:390px;width:100%;margin:auto}
+ .art-monogram{font-size:90px}
+ section{padding:70px 0}
+ .section-top{display:block}.section-description{margin-top:14px}
+ .about-grid,.project-grid{grid-template-columns:1fr}
+ .services-grid{grid-template-columns:1fr 1fr}
+ .project-gallery{height:220px}
+ .process-grid{grid-template-columns:1fr}
+ .skill-groups{grid-template-columns:1fr}
+ .strip-content{justify-content:center;gap:15px}
+ .contact-wrap{padding:48px 20px}
+}
+@media(max-width:390px){
+ .services-grid{grid-template-columns:1fr}
+ .hero h1{font-size:44px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="container">
+  <nav>
+   <a class="logo" href="#">VISHAL<span>.</span></a>
+   <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+   <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact" class="nav-button">Let's Talk ↗</a>
+   </div>
+  </nav>
+ </div>
+</header>
+
+<main>
+<div class="container">
+ <section class="hero">
+  <div class="reveal">
+   <div class="kicker">Full-Stack Developer · India</div>
+   <h1>Ideas into<br><em>Digital</em><br>Experiences.</h1>
+   <p class="hero-description">I'm Vishal Nagar. I build modern websites, powerful backend systems and mobile applications that help turn ideas into real digital products.</p>
+   <div class="hero-actions">
+    <a href="#projects" class="btn btn-dark">Explore My Work <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#contact" class="btn btn-light">Hire Me <i class="fa-regular fa-paper-plane"></i></a>
+   </div>
+  </div>
+  <div class="hero-art reveal">
+   <div class="floating-tag tag-one"><i class="fa-solid fa-code"></i> Clean Development</div>
+   <div class="art-content">
+    <div class="art-monogram">VN</div>
+    <div class="art-caption">DESIGN · DEVELOP · DELIVER</div>
+   </div>
+   <div class="floating-tag tag-two"><i class="fa-solid fa-laptop-code"></i> Web & Mobile</div>
+  </div>
+ </section>
+</div>
+
+<div class="intro-strip">
+ <div class="container strip-content">
+  <span><i class="fa-solid fa-globe"></i> Web Development</span>
+  <span><i class="fa-solid fa-server"></i> Backend & APIs</span>
+  <span><i class="fa-solid fa-mobile-screen"></i> Mobile Applications</span>
+  <span><i class="fa-solid fa-layer-group"></i> Full-Stack Solutions</span>
+ </div>
+</div>
+
+<section class="about" id="about">
+ <div class="container about-grid">
+  <div class="about-copy reveal">
+   <div class="section-label">A Little About Me</div>
+   <h2 class="section-title">Building with logic.<br>Creating with purpose.</h2>
+   <p>I'm Vishal Nagar, a developer interested in building useful, functional and user-friendly digital products.</p>
+   <p>I work across frontend development, backend engineering, database integration and mobile application development. I enjoy transforming ideas into complete working applications.</p>
+   <p>My focus is on clean development, practical solutions and creating experiences that people enjoy using.</p>
+  </div>
+  <div class="about-panel reveal">
+   <div class="about-item">
+    <div class="about-icon"><i class="fa-solid fa-code"></i></div>
+    <div><strong>Frontend Development</strong><p>Responsive interfaces and modern UI</p></div>
+   </div>
+   <div class="about-item">
+    <div class="about-icon"><i class="fa-solid fa-server"></i></div>
+    <div><strong>Backend Engineering</strong><p>Python, Django and REST APIs</p></div>
+   </div>
+   <div class="about-item">
+    <div class="about-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+    <div><strong>Mobile Development</strong><p>React Native and Expo applications</p></div>
+   </div>
+   <div class="about-item">
+    <div class="about-icon"><i class="fa-solid fa-database"></i></div>
+    <div><strong>Database Management</strong><p>PostgreSQL and data integration</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="container">
+  <div class="section-top reveal">
+   <div>
+    <div class="section-label">What I Can Do</div>
+    <h2 class="section-title">Services & Expertise</h2>
+   </div>
+   <p class="section-description">Development services to help individuals, startups and businesses build their digital presence.</p>
+  </div>
+  <div class="services-grid">
+   <article class="service reveal">
+    <div class="service-icon"><i class="fa-solid fa-globe"></i></div>
+    <h3>Website Development</h3>
+    <p>Business websites, portfolios, landing pages and e-commerce websites.</p>
+   </article>
+   <article class="service reveal">
+    <div class="service-icon"><i class="fa-solid fa-pen-ruler"></i></div>
+    <h3>Frontend & UI</h3>
+    <p>Responsive interfaces and frontend implementation using modern technologies.</p>
+   </article>
+   <article class="service reveal">
+    <div class="service-icon"><i class="fa-solid fa-gears"></i></div>
+    <h3>Backend & APIs</h3>
+    <p>Django applications, authentication, database systems and REST API integration.</p>
+   </article>
+   <article class="service reveal">
+    <div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+    <h3>Mobile App Development</h3>
+    <p>Cross-platform applications using React Native and Expo.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="projects" id="projects">
+ <div class="container">
+  <div class="section-top reveal">
+   <div>
+    <div class="section-label">Selected Work</div>
+    <h2 class="section-title">Projects I've Built.</h2>
+   </div>
+   <p class="section-description">Explore screenshots and details from my web and mobile development projects.</p>
+  </div>
+
+  <div class="project-grid">
+
+   <!-- ZENVIO PROJECT -->
+   <article class="project-card reveal">
+    <div class="project-gallery" id="zenvioGallery" aria-label="ZENVIO screenshots"></div>
+    <div class="gallery-count">39 PROJECT SCREENSHOTS · SCROLL TO EXPLORE</div>
+    <div class="project-info">
+     <div class="project-heading"><h3>ZENVIO</h3><span>E-COMMERCE PLATFORM</span></div>
+     <p>An e-commerce application with product discovery, cart, saved items, customer accounts, orders and tracking.</p>
+     <div class="tags">
+      <span>React Native</span><span>Expo</span><span>Django</span><span>PostgreSQL</span>
+     </div>
+     <div class="project-action">
+      <a href="https://github.com/vishalnagar566-collab/ZENVIO" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+     </div>
+    </div>
+   </article>
+
+   <!-- SOLEX PROJECT -->
+   <article class="project-card reveal">
+    <div class="project-gallery" id="solexGallery" aria-label="SoleX screenshots"></div>
+    <div class="gallery-count">25 PROJECT SCREENSHOTS · SCROLL TO EXPLORE</div>
+    <div class="project-info">
+     <div class="project-heading"><h3>SoleX</h3><span>SHOE SHOPPING APP</span></div>
+     <p>A modern shoe shopping experience with product browsing, cart, accounts, addresses and order management.</p>
+     <div class="tags">
+      <span>React Native</span><span>Expo</span><span>Django</span><span>REST API</span>
+     </div>
+     <div class="project-action">
+      <a href="https://github.com/vishalnagar566-collab/SoleX-Shoe-Store" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+     </div>
+    </div>
+   </article>
+
+   <!-- TASK MANAGEMENT PROJECT -->
+   <article class="project-card reveal">
+    <div class="project-gallery task-gallery">
+     <div style="min-width:100%;height:100%;display:grid;place-items:center;background:#e5e0eb;border-radius:12px;color:#72543e;font-size:65px">
+      <i class="fa-solid fa-list-check"></i>
+     </div>
+    </div>
+    <div class="gallery-count">DJANGO WEB APPLICATION</div>
+    <div class="project-info">
+     <div class="project-heading"><h3>Task Management</h3><span>DJANGO PROJECT</span></div>
+     <p>A task management web application with task organization, priorities, categories, search and dashboard.</p>
+     <div class="tags">
+      <span>Python</span><span>Django</span><span>Web Development</span>
+     </div>
+     <div class="project-action">
+      <a href="https://github.com/vishalnagar566-collab/django-task-management-system" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+      <a href="https://django-task-management-system.onrender.com" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+     </div>
+    </div>
+   </article>
+
+   <!-- QUEUELESS PROJECT -->
+   <article class="project-card reveal">
+    <div class="project-gallery">
+     <div style="min-width:100%;height:100%;display:grid;place-items:center;background:#e2e9df;border-radius:12px;color:#526747;font-size:65px">
+      <i class="fa-solid fa-clock"></i>
+     </div>
+    </div>
+    <div class="gallery-count">CURRENTLY IN DEVELOPMENT</div>
+    <div class="project-info">
+     <div class="project-heading"><h3>QueueLess</h3><span>SMART QUEUES</span></div>
+     <p>A queue management application concept for hospitals, clinics, salons and service centers.</p>
+     <div class="tags">
+      <span>React Native</span><span>Expo</span><span>Django</span><span>Backend</span>
+     </div>
+     <div class="project-action">
+      <span class="project-status">In Development</span>
+     </div>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<section id="skills">
+ <div class="container skills-layout">
+  <div class="skills-copy reveal">
+   <div class="section-label">My Technologies</div>
+   <h2 class="section-title">Tools behind<br>the work.</h2>
+   <p>I use a combination of frontend, backend and mobile technologies to build complete digital solutions.</p>
+  </div>
+  <div class="skill-groups reveal">
+   <div class="skill-group">
+    <h3>Frontend</h3>
+    <div class="skill-pills"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span></div>
+   </div>
+   <div class="skill-group">
+    <h3>Backend</h3>
+    <div class="skill-pills"><span>Python</span><span>Django</span><span>DRF</span><span>REST API</span></div>
+   </div>
+   <div class="skill-group">
+    <h3>Mobile</h3>
+    <div class="skill-pills"><span>React Native</span><span>Expo</span></div>
+   </div>
+   <div class="skill-group">
+    <h3>Database & Tools</h3>
+    <div class="skill-pills"><span>PostgreSQL</span><span>Git</span><span>GitHub</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="process">
+ <div class="container">
+  <div class="section-top reveal">
+   <div>
+    <div class="section-label">My Approach</div>
+    <h2 class="section-title">From Idea to Delivery.</h2>
+   </div>
+   <p class="section-description">A straightforward process to keep every project organized and focused.</p>
+  </div>
+  <div class="process-grid">
+   <div class="process-card reveal">
+    <div class="process-num">01</div>
+    <h3>Understand</h3>
+    <p>Discuss your requirements, goals and the problem your project needs to solve.</p>
+   </div>
+   <div class="process-card reveal">
+    <div class="process-num">02</div>
+    <h3>Build</h3>
+    <p>Develop the interface, backend and features according to the agreed scope.</p>
+   </div>
+   <div class="process-card reveal">
+    <div class="process-num">03</div>
+    <h3>Deliver</h3>
+    <p>Test the work, resolve issues and deliver the agreed project.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="contact-wrap reveal">
+   <div class="contact-inner">
+    <div class="section-label">Let's Work Together</div>
+    <h2>Have an Idea?<br>Let's Build It.</h2>
+    <p>Have a website, backend or mobile app project in mind? I'd love to hear about it. Let's discuss how we can bring your idea to life.</p>
+    <a class="btn" href="mailto:vishunagar161998@gmail.com">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a>
+    <p class="contact-note">Available for freelance opportunities and development projects.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-social">
+   <a href="https://github.com/vishalnagar566-collab" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+   <a href="mailto:vishunagar161998@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+  </div>
+  <p>© <span id="year"></span> Vishal Nagar. Crafted with care.</p>
+ </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const imageFolder = "images/";
+
+function createGallery(containerId, files, projectName) {
+ const gallery = document.getElementById(containerId);
+
+ files.forEach((file, index) => {
+  const link = document.createElement("a");
+  link.className = "gallery-link";
+  link.href = imageFolder + file;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.setAttribute("aria-label", projectName + " screenshot " + (index + 1));
+
+  const img = document.createElement("img");
+  img.src = imageFolder + file;
+  img.alt = projectName + " screenshot " + (index + 1);
+  img.loading = "lazy";
+
+  img.onerror = () => {
+   link.remove();
+  };
+
+  link.appendChild(img);
+  gallery.appendChild(link);
+ });
+}
+
+const zenvioScreenshots = Array.from({length:39}, (_,i) =>
+ "zenvio-" + String(i + 1).padStart(2,"0") + ".jpg"
+);
+
+const solexScreenshots = Array.from({length:25}, (_,i) =>
+ "screenshot-" + String(i + 1).padStart(2,"0") + ".jpeg"
+);
+
+createGallery("zenvioGallery", zenvioScreenshots, "ZENVIO");
+createGallery("solexGallery", solexScreenshots, "SoleX");
+
+const toggle = document.getElementById("menuToggle");
+const links = document.getElementById("navLinks");
+
+toggle.addEventListener("click", () => {
+ links.classList.toggle("open");
+ toggle.innerHTML = links.classList.contains("open")
+  ? '<i class="fa-solid fa-xmark"></i>'
+  : '<i class="fa-solid fa-bars"></i>';
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+ link.addEventListener("click", () => {
+  links.classList.remove("open");
+  toggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+ });
+});
+
+const observer = new IntersectionObserver(entries => {
+ entries.forEach(entry => {
+  if(entry.isIntersecting) {
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+ observer.observe(element);
+});
+</script>
+</body>
+</html>
