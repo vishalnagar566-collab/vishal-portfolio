@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,124 +13,300 @@
 
 <style>
 :root{
- --bg:#f5f1e9;--paper:#fffdf8;--ink:#29251f;--brown:#795b42;
- --muted:#8b8175;--line:#e6ded2;--soft:#eee6da;--dark:#30271f;
+ --bg:#edf0fa;
+ --paper:#fff;
+ --ink:#25253a;
+ --muted:#77788d;
+ --purple:#7660d9;
+ --line:#e5e4f0;
+ --dark:#29243d;
 }
 *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.7}
+body{
+ background:
+ radial-gradient(circle at 10% 10%,#f6dff0 0,transparent 30%),
+ radial-gradient(circle at 90% 25%,#dce8ff 0,transparent 30%),
+ linear-gradient(135deg,#f2effb,#e9f0fc 55%,#fff0ec);
+ color:var(--ink);
+ font-family:'DM Sans',sans-serif;
+ line-height:1.7;
+ overflow-x:hidden;
+}
 a{text-decoration:none;color:inherit}
 .container{width:min(1160px,90%);margin:auto}
 
-header{position:sticky;top:0;z-index:100;background:rgba(245,241,233,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-nav{height:78px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:Manrope;font-size:23px;font-weight:800;letter-spacing:-1.5px}
-.logo span{color:var(--brown)}
+header{
+ position:sticky;top:0;z-index:100;
+ background:rgba(246,245,253,.88);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid #ffffffa6;
+}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Manrope;font-size:24px;font-weight:800;letter-spacing:-1.5px}
+.logo span{color:var(--purple)}
 .nav-links{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:700}
-.nav-links a:hover{color:var(--brown)}
+.nav-links a:hover{color:var(--purple)}
 .nav-button{background:var(--dark);color:white;padding:11px 21px;border-radius:30px}
-.menu-toggle{display:none;border:0;background:none;font-size:23px;color:var(--ink);cursor:pointer}
+.menu-toggle{display:none;border:0;background:none;font-size:23px;cursor:pointer}
 
-.hero{padding:100px 0 110px;display:grid;grid-template-columns:1.25fr .75fr;gap:65px;align-items:center}
-.kicker{display:flex;align-items:center;gap:10px;color:var(--brown);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.kicker:before{content:"";width:27px;height:1px;background:var(--brown)}
-.hero h1{font-family:Manrope;font-size:clamp(48px,7vw,83px);line-height:1.07;letter-spacing:-5px;margin:25px 0}
-.hero h1 em{font-style:normal;color:var(--brown)}
+.hero{
+ padding:100px 0 110px;
+ display:grid;grid-template-columns:1.2fr .8fr;
+ gap:65px;align-items:center;
+}
+.kicker{
+ display:flex;align-items:center;gap:10px;
+ color:var(--purple);font-size:11px;font-weight:800;
+ letter-spacing:2px;text-transform:uppercase;
+}
+.kicker:before{content:"";width:27px;height:2px;background:var(--purple)}
+.hero h1{
+ font-family:Manrope;font-size:clamp(48px,7vw,83px);
+ line-height:1.07;letter-spacing:-5px;margin:25px 0;
+}
+.hero h1 em{
+ font-style:normal;
+ background:linear-gradient(100deg,#7861dc,#ec79b7,#4caed0);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
 .hero-description{font-size:16px;color:var(--muted);max-width:570px;line-height:1.9}
 .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px;border-radius:30px;font-size:13px;font-weight:800;transition:.3s}
-.btn-dark{background:var(--dark);color:white}
-.btn-dark:hover{background:var(--brown);transform:translateY(-3px)}
-.btn-light{background:var(--paper);border:1px solid var(--line)}
-.btn-light:hover{border-color:var(--brown);transform:translateY(-3px)}
-.hero-art{min-height:430px;background:#e8dfd2;border-radius:180px 180px 25px 25px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(121,91,66,.25)}
-.hero-art:before{width:270px;height:270px}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ padding:14px 23px;border-radius:30px;font-size:13px;font-weight:800;
+ transition:.3s;
+}
+.btn-dark{background:var(--dark);color:white;box-shadow:0 9px 20px #29243d28}
+.btn-dark:hover{background:var(--purple);transform:translateY(-4px)}
+.btn-light{background:#ffffffc9;border:1px solid #fff}
+.btn-light:hover{transform:translateY(-4px);box-shadow:0 10px 25px #7660d925}
+
+.hero-art{
+ min-height:430px;
+ background:linear-gradient(145deg,#d8d1ff,#cce7f6 55%,#f8d9e9);
+ border-radius:45% 45% 25px 25px;
+ position:relative;display:flex;align-items:center;justify-content:center;
+ overflow:hidden;box-shadow:inset 0 0 50px #ffffff88,0 30px 70px #6960a51c;
+}
+.hero-art:before,.hero-art:after{
+ content:"";position:absolute;border-radius:50%;
+ border:1px solid #ffffff9c;
+}
+.hero-art:before{width:300px;height:300px}
 .hero-art:after{width:220px;height:220px}
 .art-content{position:relative;z-index:2;text-align:center}
-.art-monogram{font-family:Manrope;font-size:115px;font-weight:800;letter-spacing:-12px;color:var(--brown);line-height:1}
-.art-caption{font-size:10px;letter-spacing:4px;font-weight:800;color:var(--brown);margin-top:17px}
-.floating-tag{position:absolute;background:var(--paper);padding:12px 16px;border-radius:12px;box-shadow:0 10px 35px #59452b12;font-size:11px;font-weight:800;z-index:3}
-.tag-one{top:80px;left:15px}.tag-two{bottom:75px;right:10px}
+.art-monogram{
+ font-family:Manrope;font-size:120px;font-weight:800;
+ letter-spacing:-12px;color:#6552b8;line-height:1;
+ text-shadow:8px 10px 0 #ffffff6b;
+}
+.art-caption{font-size:10px;letter-spacing:4px;font-weight:800;color:#554b8e;margin-top:17px}
+.floating-tag{
+ position:absolute;background:#ffffffd9;padding:12px 16px;
+ border-radius:14px;box-shadow:0 12px 30px #514b8824;
+ font-size:11px;font-weight:800;z-index:3;
+ animation:float 4s ease-in-out infinite;
+}
+.tag-one{top:80px;left:15px}
+.tag-two{bottom:75px;right:10px;animation-delay:1s}
+@keyframes float{50%{transform:translateY(-12px) rotate(2deg)}}
 
 section{padding:95px 0}
-.section-top{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:43px}
-.section-label{color:var(--brown);font-size:10px;letter-spacing:3px;font-weight:800;text-transform:uppercase}
-.section-title{font-family:Manrope;font-size:clamp(32px,4vw,49px);letter-spacing:-2px;line-height:1.2;margin-top:10px}
+.section-top{
+ display:flex;justify-content:space-between;align-items:end;
+ gap:25px;margin-bottom:43px;
+}
+.section-label{color:var(--purple);font-size:10px;letter-spacing:3px;font-weight:800;text-transform:uppercase}
+.section-title{
+ font-family:Manrope;font-size:clamp(32px,4vw,49px);
+ letter-spacing:-2px;line-height:1.2;margin-top:10px;
+}
 .section-description{max-width:440px;color:var(--muted);font-size:14px}
-.intro-strip{background:var(--dark);color:white;padding:24px 0}
+.intro-strip{
+ background:linear-gradient(100deg,#29243d,#46416d,#34304f);
+ color:white;padding:24px 0;
+}
 .strip-content{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.strip-content span{font-size:11px;letter-spacing:1px;font-weight:700;color:#d9cabb}
-.strip-content i{color:#b89b7d;margin-right:8px}
+.strip-content span{font-size:11px;letter-spacing:1px;font-weight:700;color:#e3def8}
+.strip-content i{color:#c0a8ff;margin-right:8px}
 
-.about{background:var(--paper);border-block:1px solid var(--line)}
+.about{background:#ffffffa6;border-block:1px solid #ffffff}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .about-copy p{color:var(--muted);font-size:15px;margin-top:17px}
-.about-panel{background:var(--bg);border:1px solid var(--line);padding:32px;border-radius:22px}
+.about-panel{
+ background:linear-gradient(145deg,#fff,#f0edff);
+ border:1px solid white;padding:32px;border-radius:25px;
+ box-shadow:0 20px 50px #554b8a12;
+}
 .about-item{display:flex;gap:17px;padding:16px 0;border-bottom:1px solid var(--line)}
 .about-item:last-child{border:0}
-.about-icon{width:43px;height:43px;display:grid;place-items:center;background:var(--soft);color:var(--brown);border-radius:13px;flex-shrink:0}
+.about-icon{
+ width:43px;height:43px;display:grid;place-items:center;
+ background:#e9e3ff;color:var(--purple);border-radius:14px;flex-shrink:0;
+}
 .about-item strong{font-size:14px;display:block}
 .about-item p{font-size:12px;color:var(--muted)}
 
-.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.service{padding:26px 21px;background:var(--paper);border:1px solid var(--line);border-radius:19px;transition:.3s}
-.service:hover{transform:translateY(-7px);border-color:#b9a48d;box-shadow:0 15px 35px #59452b0d}
-.service-icon{font-size:23px;color:var(--brown);margin-bottom:25px}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.service{
+ padding:27px 21px;background:#ffffffc9;border:1px solid white;
+ border-radius:20px;transition:.35s;
+ box-shadow:0 10px 25px #625a9010;
+}
+.service:hover{transform:translateY(-9px) rotateX(3deg);box-shadow:0 22px 40px #625a9020}
+.service-icon{font-size:25px;color:var(--purple);margin-bottom:25px}
 .service h3{font-family:Manrope;font-size:16px;line-height:1.4}
 .service p{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.8}
 
-.projects{background:var(--paper);border-block:1px solid var(--line)}
-.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.project-card{border:1px solid var(--line);border-radius:23px;overflow:hidden;background:var(--bg);transition:.35s;min-width:0}
-.project-card:hover{transform:translateY(-5px);box-shadow:0 20px 45px #59452b12}
-.project-gallery{height:245px;display:flex;gap:10px;padding:13px;overflow-x:auto;scroll-snap-type:x mandatory;background:#e9dfd1}
-.project-gallery::-webkit-scrollbar{height:6px}
-.project-gallery::-webkit-scrollbar-thumb{background:#bca990;border-radius:20px}
-.gallery-link{height:100%;flex:0 0 78%;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#fffdf8;display:block}
-.gallery-link img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-.gallery-link:hover img{transform:scale(1.04)}
-.gallery-count{font-size:10px;color:var(--brown);font-weight:800;padding:0 18px 10px;background:var(--bg)}
-.project-info{padding:25px}
+/* PROJECT SHOWCASE */
+.projects{
+ background:linear-gradient(145deg,#f7f4ff,#edf4ff 55%,#fff0f3);
+ border-block:1px solid #ffffff;
+}
+.project-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:34px;
+ perspective:1400px;
+}
+.project-card{
+ --accent:#7660d9;
+ --accent-light:#e8e1ff;
+ position:relative;min-width:0;overflow:hidden;
+ border:1px solid #ffffff;
+ border-radius:27px;
+ background:linear-gradient(145deg,#ffffff,#f7f5ff);
+ box-shadow:0 15px 30px #37305b12,0 35px 65px #37305b0c;
+ transform-style:preserve-3d;
+ transition:transform .18s ease,box-shadow .3s ease;
+}
+.project-card:hover{
+ box-shadow:0 25px 45px #37305b20,0 45px 90px #37305b15;
+}
+.project-card:before{
+ content:"";position:absolute;inset:0 0 auto;height:5px;
+ background:linear-gradient(90deg,var(--accent),#ffffff,var(--accent));
+ z-index:3;
+}
+.project-card.zenvio{--accent:#c39b42;--accent-light:#f5ebce;background:linear-gradient(145deg,#fffdf7,#f4eedf)}
+.project-card.solex{--accent:#b87543;--accent-light:#f4e3d4;background:linear-gradient(145deg,#fffdf8,#f4eadd)}
+.project-card.queueless{--accent:#4d9fba;--accent-light:#d9f0f7;background:linear-gradient(145deg,#faffff,#e8f6fa)}
+.project-card.task{--accent:#8068cf;--accent-light:#e9e2ff}
+
+.project-topline{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:22px 24px 12px;gap:10px;
+}
+.project-number{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--accent)}
+.project-type{
+ font-size:9px;letter-spacing:1px;font-weight:800;
+ color:var(--accent);background:var(--accent-light);
+ padding:7px 11px;border-radius:30px;
+}
+.project-gallery{
+ height:270px;display:flex;gap:13px;padding:12px 16px;
+ overflow-x:auto;scroll-snap-type:x mandatory;
+ background:linear-gradient(140deg,var(--accent-light),#ffffff80);
+ scrollbar-width:thin;scrollbar-color:var(--accent) transparent;
+}
+.project-gallery::-webkit-scrollbar{height:5px}
+.project-gallery::-webkit-scrollbar-thumb{background:var(--accent);border-radius:20px}
+.gallery-link{
+ height:100%;flex:0 0 83%;scroll-snap-align:start;
+ border-radius:17px;overflow:hidden;display:block;
+ background:white;border:3px solid #ffffff;
+ box-shadow:0 9px 20px #24213b1c;
+ transform:translateZ(18px);
+}
+.gallery-link img{
+ width:100%;height:100%;object-fit:cover;display:block;
+ transition:transform .5s ease;
+}
+.gallery-link:hover img{transform:scale(1.07)}
+.gallery-placeholder{
+ flex:0 0 100%;height:100%;display:grid;place-items:center;
+ border-radius:17px;color:var(--accent);font-size:65px;
+ background:linear-gradient(145deg,#ffffff,var(--accent-light));
+}
+.gallery-count{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;padding:13px 23px 0;
+ font-size:9px;color:var(--accent);font-weight:800;letter-spacing:1px;
+}
+.gallery-count i{margin-right:5px}
+.project-info{padding:18px 24px 26px;transform:translateZ(25px)}
 .project-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.project-heading h3{font-family:Manrope;font-size:23px}
-.project-heading span{font-size:10px;color:var(--brown);font-weight:800;text-align:right}
+.project-heading h3{font-family:Manrope;font-size:25px;letter-spacing:-1px}
+.project-heading span{font-size:9px;color:var(--accent);font-weight:800;text-align:right;letter-spacing:1px}
 .project-info>p{font-size:13px;color:var(--muted);margin:12px 0 19px;min-height:65px}
 .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
-.tags span{padding:6px 10px;background:var(--paper);border:1px solid var(--line);border-radius:30px;font-size:10px;font-weight:700}
+.tags span{
+ padding:6px 10px;background:#ffffffc9;border:1px solid #ffffff;
+ border-radius:30px;font-size:10px;font-weight:700;color:#66627a;
+}
 .project-action{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.project-action a{font-size:12px;font-weight:800;color:var(--brown)}
-.project-action a:hover{text-decoration:underline}
-.project-action .disabled{color:var(--muted);font-size:11px}
-.project-status{display:inline-block;padding:6px 10px;border-radius:20px;background:#e5eadf;color:#526747;font-size:10px;font-weight:800}
+.project-action a{
+ font-size:12px;font-weight:800;color:var(--accent);
+ transition:.2s;
+}
+.project-action a:hover{transform:translateX(4px)}
+.project-action .github-button{
+ background:var(--accent);color:white;padding:10px 16px;
+ border-radius:30px;box-shadow:0 7px 16px #00000018;
+}
+.project-action .github-button:hover{filter:brightness(.92);text-decoration:none}
+.project-status{
+ display:inline-block;padding:6px 10px;border-radius:20px;
+ background:#e5eadf;color:#526747;font-size:10px;font-weight:800;
+}
+.project-card .card-decoration{
+ position:absolute;right:-34px;bottom:100px;width:100px;height:100px;
+ border:15px solid var(--accent-light);border-radius:28px;
+ transform:rotate(25deg) translateZ(-10px);opacity:.6;pointer-events:none;
+}
 
 .skills-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px}
 .skills-copy p{font-size:14px;color:var(--muted);margin-top:15px}
 .skill-groups{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.skill-group{padding:23px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+.skill-group{
+ padding:23px;background:#ffffffc9;border:1px solid white;
+ border-radius:18px;box-shadow:0 10px 25px #625a900c;
+}
 .skill-group h3{font-size:13px;margin-bottom:14px}
 .skill-pills{display:flex;flex-wrap:wrap;gap:8px}
-.skill-pills span{font-size:11px;padding:7px 10px;border-radius:8px;background:var(--soft);color:var(--brown);font-weight:700}
+.skill-pills span{font-size:11px;padding:7px 10px;border-radius:8px;background:#eeeaff;color:#6654b2;font-weight:700}
 
-.process{background:var(--paper);border-block:1px solid var(--line)}
+.process{background:#ffffff9c;border-block:1px solid white}
 .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.process-card{padding:27px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
-.process-num{font-family:Manrope;font-size:35px;font-weight:800;color:#b49c83}
+.process-card{
+ padding:27px;border:1px solid white;border-radius:20px;
+ background:linear-gradient(145deg,#fff,#f0edff);
+ box-shadow:0 12px 25px #625a900c;
+}
+.process-num{font-family:Manrope;font-size:35px;font-weight:800;color:#a99be2}
 .process-card h3{font-family:Manrope;font-size:17px;margin:10px 0}
 .process-card p{font-size:12px;color:var(--muted)}
 
-.contact-wrap{background:var(--dark);color:white;border-radius:28px;padding:65px 30px;text-align:center;position:relative;overflow:hidden}
-.contact-wrap:before,.contact-wrap:after{content:"";position:absolute;border:1px solid #ffffff12;border-radius:50%;width:280px;height:280px}
-.contact-wrap:before{top:-180px;left:-100px}.contact-wrap:after{bottom:-200px;right:-100px}
+.contact-wrap{
+ background:linear-gradient(115deg,#302a4b,#55478c,#477e9b);
+ color:white;border-radius:30px;padding:65px 30px;text-align:center;
+ position:relative;overflow:hidden;box-shadow:0 25px 55px #37305b25;
+}
+.contact-wrap:before,.contact-wrap:after{
+ content:"";position:absolute;border:1px solid #ffffff20;
+ border-radius:50%;width:280px;height:280px;
+}
+.contact-wrap:before{top:-180px;left:-100px}
+.contact-wrap:after{bottom:-200px;right:-100px}
 .contact-inner{position:relative;z-index:2}
-.contact-wrap .section-label{color:#c5a889}
+.contact-wrap .section-label{color:#d5c8ff}
 .contact-wrap h2{font-family:Manrope;font-size:clamp(32px,5vw,53px);line-height:1.2;margin:15px 0}
-.contact-wrap p{color:#c8bfb4;font-size:14px;max-width:530px;margin:0 auto 27px}
-.contact-wrap .btn{background:var(--bg);color:var(--dark)}
+.contact-wrap p{color:#e0ddec;font-size:14px;max-width:530px;margin:0 auto 27px}
+.contact-wrap .btn{background:white;color:var(--dark)}
 .contact-note{font-size:10px!important;margin-top:16px!important}
 footer{padding:30px 0;text-align:center}
 .footer-social{display:flex;justify-content:center;gap:24px;margin-bottom:15px}
-.footer-social a{color:var(--brown);font-size:18px}
+.footer-social a{color:var(--purple);font-size:19px}
 footer p{font-size:11px;color:var(--muted)}
+
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
 
@@ -141,25 +318,35 @@ footer p{font-size:11px;color:var(--muted)}
 }
 @media(max-width:650px){
  nav{height:68px}.menu-toggle{display:block}
- .nav-links{display:none;position:absolute;top:68px;left:0;width:100%;background:var(--paper);padding:22px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:20px}
- .nav-links.open{display:flex}.nav-links a{display:block!important}
+ .nav-links{
+  display:none;position:absolute;top:68px;left:0;width:100%;
+  background:#fff;padding:22px 5%;border-bottom:1px solid var(--line);
+  flex-direction:column;align-items:stretch;gap:20px;
+ }
+ .nav-links.open{display:flex}
  .hero{grid-template-columns:1fr;padding:65px 0 75px}
  .hero h1{letter-spacing:-3px}
  .hero-art{min-height:310px;max-width:390px;width:100%;margin:auto}
  .art-monogram{font-size:90px}
  section{padding:70px 0}
- .section-top{display:block}.section-description{margin-top:14px}
+ .section-top{display:block}
+ .section-description{margin-top:14px}
  .about-grid,.project-grid{grid-template-columns:1fr}
  .services-grid{grid-template-columns:1fr 1fr}
- .project-gallery{height:220px}
+ .project-gallery{height:235px}
  .process-grid{grid-template-columns:1fr}
  .skill-groups{grid-template-columns:1fr}
  .strip-content{justify-content:center;gap:15px}
  .contact-wrap{padding:48px 20px}
+ .project-card{transform:none!important}
 }
 @media(max-width:390px){
  .services-grid{grid-template-columns:1fr}
  .hero h1{font-size:44px}
+ .project-heading h3{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
@@ -197,7 +384,7 @@ footer p{font-size:11px;color:var(--muted)}
    <div class="floating-tag tag-one"><i class="fa-solid fa-code"></i> Clean Development</div>
    <div class="art-content">
     <div class="art-monogram">VN</div>
-    <div class="art-caption">DESIGN · DEVELOP · DELIVER</div>
+    <div class="art-caption">CREATE · CODE · LAUNCH</div>
    </div>
    <div class="floating-tag tag-two"><i class="fa-solid fa-laptop-code"></i> Web & Mobile</div>
   </div>
@@ -223,22 +410,10 @@ footer p{font-size:11px;color:var(--muted)}
    <p>My focus is on clean development, practical solutions and creating experiences that people enjoy using.</p>
   </div>
   <div class="about-panel reveal">
-   <div class="about-item">
-    <div class="about-icon"><i class="fa-solid fa-code"></i></div>
-    <div><strong>Frontend Development</strong><p>Responsive interfaces and modern UI</p></div>
-   </div>
-   <div class="about-item">
-    <div class="about-icon"><i class="fa-solid fa-server"></i></div>
-    <div><strong>Backend Engineering</strong><p>Python, Django and REST APIs</p></div>
-   </div>
-   <div class="about-item">
-    <div class="about-icon"><i class="fa-solid fa-mobile-screen"></i></div>
-    <div><strong>Mobile Development</strong><p>React Native and Expo applications</p></div>
-   </div>
-   <div class="about-item">
-    <div class="about-icon"><i class="fa-solid fa-database"></i></div>
-    <div><strong>Database Management</strong><p>PostgreSQL and data integration</p></div>
-   </div>
+   <div class="about-item"><div class="about-icon"><i class="fa-solid fa-code"></i></div><div><strong>Frontend Development</strong><p>Responsive interfaces and modern UI</p></div></div>
+   <div class="about-item"><div class="about-icon"><i class="fa-solid fa-server"></i></div><div><strong>Backend Engineering</strong><p>Python, Django and REST APIs</p></div></div>
+   <div class="about-item"><div class="about-icon"><i class="fa-solid fa-mobile-screen"></i></div><div><strong>Mobile Development</strong><p>React Native and Expo applications</p></div></div>
+   <div class="about-item"><div class="about-icon"><i class="fa-solid fa-database"></i></div><div><strong>Database Management</strong><p>PostgreSQL and data integration</p></div></div>
   </div>
  </div>
 </section>
@@ -246,33 +421,14 @@ footer p{font-size:11px;color:var(--muted)}
 <section id="services">
  <div class="container">
   <div class="section-top reveal">
-   <div>
-    <div class="section-label">What I Can Do</div>
-    <h2 class="section-title">Services & Expertise</h2>
-   </div>
+   <div><div class="section-label">What I Can Do</div><h2 class="section-title">Services & Expertise</h2></div>
    <p class="section-description">Development services to help individuals, startups and businesses build their digital presence.</p>
   </div>
   <div class="services-grid">
-   <article class="service reveal">
-    <div class="service-icon"><i class="fa-solid fa-globe"></i></div>
-    <h3>Website Development</h3>
-    <p>Business websites, portfolios, landing pages and e-commerce websites.</p>
-   </article>
-   <article class="service reveal">
-    <div class="service-icon"><i class="fa-solid fa-pen-ruler"></i></div>
-    <h3>Frontend & UI</h3>
-    <p>Responsive interfaces and frontend implementation using modern technologies.</p>
-   </article>
-   <article class="service reveal">
-    <div class="service-icon"><i class="fa-solid fa-gears"></i></div>
-    <h3>Backend & APIs</h3>
-    <p>Django applications, authentication, database systems and REST API integration.</p>
-   </article>
-   <article class="service reveal">
-    <div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
-    <h3>Mobile App Development</h3>
-    <p>Cross-platform applications using React Native and Expo.</p>
-   </article>
+   <article class="service reveal"><div class="service-icon"><i class="fa-solid fa-globe"></i></div><h3>Website Development</h3><p>Business websites, portfolios, landing pages and e-commerce websites.</p></article>
+   <article class="service reveal"><div class="service-icon"><i class="fa-solid fa-pen-ruler"></i></div><h3>Frontend & UI</h3><p>Responsive interfaces and frontend implementation using modern technologies.</p></article>
+   <article class="service reveal"><div class="service-icon"><i class="fa-solid fa-gears"></i></div><h3>Backend & APIs</h3><p>Django applications, authentication, database systems and REST API integration.</p></article>
+   <article class="service reveal"><div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div><h3>Mobile App Development</h3><p>Cross-platform applications using React Native and Expo.</p></article>
   </div>
  </div>
 </section>
@@ -280,84 +436,74 @@ footer p{font-size:11px;color:var(--muted)}
 <section class="projects" id="projects">
  <div class="container">
   <div class="section-top reveal">
-   <div>
-    <div class="section-label">Selected Work</div>
-    <h2 class="section-title">Projects I've Built.</h2>
-   </div>
-   <p class="section-description">Explore screenshots and details from my web and mobile development projects.</p>
+   <div><div class="section-label">Selected Work</div><h2 class="section-title">Projects I've Built.</h2></div>
+   <p class="section-description">Explore real screenshots and details from my web and mobile development projects.</p>
   </div>
 
   <div class="project-grid">
 
-   <!-- ZENVIO PROJECT -->
-   <article class="project-card reveal">
+   <!-- ZENVIO -->
+   <article class="project-card zenvio reveal" data-tilt>
+    <div class="card-decoration"></div>
+    <div class="project-topline"><span class="project-number">01 / FEATURED PROJECT</span><span class="project-type">E-COMMERCE</span></div>
     <div class="project-gallery" id="zenvioGallery" aria-label="ZENVIO screenshots"></div>
-    <div class="gallery-count">39 PROJECT SCREENSHOTS · SCROLL TO EXPLORE</div>
+    <div class="gallery-count"><span><i class="fa-regular fa-images"></i> 39 PROJECT SCREENSHOTS</span><span>SCROLL →</span></div>
     <div class="project-info">
-     <div class="project-heading"><h3>ZENVIO</h3><span>E-COMMERCE PLATFORM</span></div>
+     <div class="project-heading"><h3>ZENVIO</h3><span>SHOP SMART. LIVE BETTER.</span></div>
      <p>An e-commerce application with product discovery, cart, saved items, customer accounts, orders and tracking.</p>
-     <div class="tags">
-      <span>React Native</span><span>Expo</span><span>Django</span><span>PostgreSQL</span>
-     </div>
-     <div class="project-action">
-      <a href="https://github.com/vishalnagar566-collab/ZENVIO" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
-     </div>
+     <div class="tags"><span>React Native</span><span>Expo</span><span>Django</span><span>PostgreSQL</span></div>
+     <div class="project-action"><a class="github-button" href="https://github.com/vishalnagar566-collab/ZENVIO" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub Repository ↗</a></div>
     </div>
    </article>
 
-   <!-- SOLEX PROJECT -->
-   <article class="project-card reveal">
+   <!-- SOLEX -->
+   <article class="project-card solex reveal" data-tilt>
+    <div class="card-decoration"></div>
+    <div class="project-topline"><span class="project-number">02 / FEATURED PROJECT</span><span class="project-type">SHOE SHOPPING</span></div>
     <div class="project-gallery" id="solexGallery" aria-label="SoleX screenshots"></div>
-    <div class="gallery-count">25 PROJECT SCREENSHOTS · SCROLL TO EXPLORE</div>
+    <div class="gallery-count"><span><i class="fa-regular fa-images"></i> 25 PROJECT SCREENSHOTS</span><span>SCROLL →</span></div>
     <div class="project-info">
-     <div class="project-heading"><h3>SoleX</h3><span>SHOE SHOPPING APP</span></div>
+     <div class="project-heading"><h3>SoleX</h3><span>FIND YOUR FIT.</span></div>
      <p>A modern shoe shopping experience with product browsing, cart, accounts, addresses and order management.</p>
-     <div class="tags">
-      <span>React Native</span><span>Expo</span><span>Django</span><span>REST API</span>
-     </div>
-     <div class="project-action">
-      <a href="https://github.com/vishalnagar566-collab/SoleX-Shoe-Store" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
-     </div>
+     <div class="tags"><span>React Native</span><span>Expo</span><span>Django</span><span>REST API</span></div>
+     <div class="project-action"><a class="github-button" href="https://github.com/vishalnagar566-collab/SoleX-Shoe-Store" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub Repository ↗</a></div>
     </div>
    </article>
 
-   <!-- TASK MANAGEMENT PROJECT -->
-   <article class="project-card reveal">
-    <div class="project-gallery task-gallery">
-     <div style="min-width:100%;height:100%;display:grid;place-items:center;background:#e5e0eb;border-radius:12px;color:#72543e;font-size:65px">
-      <i class="fa-solid fa-list-check"></i>
-     </div>
+   <!-- QUEUELESS -->
+   <article class="project-card queueless reveal" data-tilt>
+    <div class="card-decoration"></div>
+    <div class="project-topline"><span class="project-number">03 / CURRENT PROJECT</span><span class="project-type">SMART QUEUES</span></div>
+    <div class="project-gallery" id="queueGallery" aria-label="QueueLess screenshots">
+     <div class="gallery-placeholder"><i class="fa-solid fa-clock"></i></div>
     </div>
-    <div class="gallery-count">DJANGO WEB APPLICATION</div>
+    <div class="gallery-count"><span id="queueCount"><i class="fa-regular fa-images"></i> LOADING SCREENSHOTS...</span><span>SCROLL →</span></div>
     <div class="project-info">
-     <div class="project-heading"><h3>Task Management</h3><span>DJANGO PROJECT</span></div>
-     <p>A task management web application with task organization, priorities, categories, search and dashboard.</p>
-     <div class="tags">
-      <span>Python</span><span>Django</span><span>Web Development</span>
-     </div>
+     <div class="project-heading"><h3>QueueLess</h3><span>SKIP THE WAIT.</span></div>
+     <p>A queue management application for hospitals, clinics, salons and service centers, designed to make waiting smarter and easier.</p>
+     <div class="tags"><span>React Native</span><span>Expo</span><span>Django</span><span>Queue Management</span></div>
      <div class="project-action">
-      <a href="https://github.com/vishalnagar566-collab/django-task-management-system" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
-      <a href="https://django-task-management-system.onrender.com" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-     </div>
-    </div>
-   </article>
-
-   <!-- QUEUELESS PROJECT -->
-   <article class="project-card reveal">
-    <div class="project-gallery">
-     <div style="min-width:100%;height:100%;display:grid;place-items:center;background:#e2e9df;border-radius:12px;color:#526747;font-size:65px">
-      <i class="fa-solid fa-clock"></i>
-     </div>
-    </div>
-    <div class="gallery-count">CURRENTLY IN DEVELOPMENT</div>
-    <div class="project-info">
-     <div class="project-heading"><h3>QueueLess</h3><span>SMART QUEUES</span></div>
-     <p>A queue management application concept for hospitals, clinics, salons and service centers.</p>
-     <div class="tags">
-      <span>React Native</span><span>Expo</span><span>Django</span><span>Backend</span>
-     </div>
-     <div class="project-action">
+      <a class="github-button" href="https://github.com/vishalnagar566-collab/QueueLess" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub Repository ↗</a>
       <span class="project-status">In Development</span>
+     </div>
+    </div>
+   </article>
+
+   <!-- TASK MANAGEMENT -->
+   <article class="project-card task reveal" data-tilt>
+    <div class="card-decoration"></div>
+    <div class="project-topline"><span class="project-number">04 / WEB PROJECT</span><span class="project-type">DJANGO WEB APP</span></div>
+    <div class="project-gallery">
+     <div class="gallery-placeholder"><i class="fa-solid fa-list-check"></i></div>
+    </div>
+    <div class="gallery-count"><span><i class="fa-solid fa-globe"></i> LIVE WEB APPLICATION</span></div>
+    <div class="project-info">
+     <div class="project-heading"><h3>Task Management</h3><span>STAY ORGANIZED.</span></div>
+     <p>A task management web application with task organization, priorities, categories, search and dashboard.</p>
+     <div class="tags"><span>Python</span><span>Django</span><span>Web Development</span></div>
+     <div class="project-action">
+      <a class="github-button" href="https://github.com/vishalnagar566-collab/django-task-management-system" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+      <a href="https://django-task-management-system.onrender.com" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
      </div>
     </div>
    </article>
@@ -374,22 +520,10 @@ footer p{font-size:11px;color:var(--muted)}
    <p>I use a combination of frontend, backend and mobile technologies to build complete digital solutions.</p>
   </div>
   <div class="skill-groups reveal">
-   <div class="skill-group">
-    <h3>Frontend</h3>
-    <div class="skill-pills"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span></div>
-   </div>
-   <div class="skill-group">
-    <h3>Backend</h3>
-    <div class="skill-pills"><span>Python</span><span>Django</span><span>DRF</span><span>REST API</span></div>
-   </div>
-   <div class="skill-group">
-    <h3>Mobile</h3>
-    <div class="skill-pills"><span>React Native</span><span>Expo</span></div>
-   </div>
-   <div class="skill-group">
-    <h3>Database & Tools</h3>
-    <div class="skill-pills"><span>PostgreSQL</span><span>Git</span><span>GitHub</span></div>
-   </div>
+   <div class="skill-group"><h3>Frontend</h3><div class="skill-pills"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span></div></div>
+   <div class="skill-group"><h3>Backend</h3><div class="skill-pills"><span>Python</span><span>Django</span><span>DRF</span><span>REST API</span></div></div>
+   <div class="skill-group"><h3>Mobile</h3><div class="skill-pills"><span>React Native</span><span>Expo</span></div></div>
+   <div class="skill-group"><h3>Database & Tools</h3><div class="skill-pills"><span>PostgreSQL</span><span>Git</span><span>GitHub</span></div></div>
   </div>
  </div>
 </section>
@@ -397,28 +531,13 @@ footer p{font-size:11px;color:var(--muted)}
 <section class="process">
  <div class="container">
   <div class="section-top reveal">
-   <div>
-    <div class="section-label">My Approach</div>
-    <h2 class="section-title">From Idea to Delivery.</h2>
-   </div>
+   <div><div class="section-label">My Approach</div><h2 class="section-title">From Idea to Delivery.</h2></div>
    <p class="section-description">A straightforward process to keep every project organized and focused.</p>
   </div>
   <div class="process-grid">
-   <div class="process-card reveal">
-    <div class="process-num">01</div>
-    <h3>Understand</h3>
-    <p>Discuss your requirements, goals and the problem your project needs to solve.</p>
-   </div>
-   <div class="process-card reveal">
-    <div class="process-num">02</div>
-    <h3>Build</h3>
-    <p>Develop the interface, backend and features according to the agreed scope.</p>
-   </div>
-   <div class="process-card reveal">
-    <div class="process-num">03</div>
-    <h3>Deliver</h3>
-    <p>Test the work, resolve issues and deliver the agreed project.</p>
-   </div>
+   <div class="process-card reveal"><div class="process-num">01</div><h3>Understand</h3><p>Discuss your requirements, goals and the problem your project needs to solve.</p></div>
+   <div class="process-card reveal"><div class="process-num">02</div><h3>Build</h3><p>Develop the interface, backend and features according to the agreed scope.</p></div>
+   <div class="process-card reveal"><div class="process-num">03</div><h3>Deliver</h3><p>Test the work, resolve issues and deliver the agreed project.</p></div>
   </div>
  </div>
 </section>
@@ -455,6 +574,7 @@ const imageFolder = "images/";
 
 function createGallery(containerId, files, projectName) {
  const gallery = document.getElementById(containerId);
+ if (!gallery) return;
 
  files.forEach((file, index) => {
   const link = document.createElement("a");
@@ -467,11 +587,9 @@ function createGallery(containerId, files, projectName) {
   const img = document.createElement("img");
   img.src = imageFolder + file;
   img.alt = projectName + " screenshot " + (index + 1);
-  img.loading = "lazy";
+  img.loading = index < 2 ? "eager" : "lazy";
 
-  img.onerror = () => {
-   link.remove();
-  };
+  img.onerror = () => link.remove();
 
   link.appendChild(img);
   gallery.appendChild(link);
@@ -489,6 +607,65 @@ const solexScreenshots = Array.from({length:25}, (_,i) =>
 createGallery("zenvioGallery", zenvioScreenshots, "ZENVIO");
 createGallery("solexGallery", solexScreenshots, "SoleX");
 
+/* QUEUELESS: LOAD SCREENSHOTS FROM PUBLIC GITHUB REPOSITORY */
+async function loadQueueLessGallery(){
+ const gallery = document.getElementById("queueGallery");
+ const count = document.getElementById("queueCount");
+
+ const apiURL = "https://api.github.com/repos/vishalnagar566-collab/QueueLess/contents/screenshots";
+
+ try{
+  const response = await fetch(apiURL);
+  if(!response.ok) throw new Error("GitHub image list unavailable");
+
+  const files = await response.json();
+
+  const images = files
+   .filter(file =>
+    file.type === "file" &&
+    /\.(jpg|jpeg|png|webp)$/i.test(file.name) &&
+    file.name.toLowerCase().startsWith("whatsapp image")
+   )
+   .sort((a,b) => a.name.localeCompare(b.name,undefined,{numeric:true}));
+
+  if(!images.length) throw new Error("No QueueLess screenshots found");
+
+  gallery.innerHTML = "";
+
+  images.forEach((file,index) => {
+   const link = document.createElement("a");
+   link.className = "gallery-link";
+   link.href = file.download_url;
+   link.target = "_blank";
+   link.rel = "noopener noreferrer";
+
+   const img = document.createElement("img");
+   img.src = file.download_url;
+   img.alt = "QueueLess application screenshot " + (index + 1);
+   img.loading = index < 2 ? "eager" : "lazy";
+
+   img.onerror = () => link.remove();
+
+   link.appendChild(img);
+   gallery.appendChild(link);
+  });
+
+  count.innerHTML = '<i class="fa-regular fa-images"></i> ' +
+   images.length + ' QUEUELESS SCREENSHOTS';
+
+ }catch(error){
+  count.innerHTML = '<i class="fa-solid fa-circle-info"></i> OPEN GITHUB TO VIEW SCREENSHOTS';
+  gallery.innerHTML = `
+   <a class="gallery-placeholder" href="https://github.com/vishalnagar566-collab/QueueLess/tree/main/screenshots" target="_blank" rel="noopener noreferrer" aria-label="View QueueLess screenshots on GitHub">
+    <i class="fa-solid fa-images"></i>
+   </a>`;
+  console.warn("QueueLess gallery:",error);
+ }
+}
+
+loadQueueLessGallery();
+
+/* MOBILE MENU */
 const toggle = document.getElementById("menuToggle");
 const links = document.getElementById("navLinks");
 
@@ -506,6 +683,7 @@ document.querySelectorAll(".nav-links a").forEach(link => {
  });
 });
 
+/* SCROLL REVEAL */
 const observer = new IntersectionObserver(entries => {
  entries.forEach(entry => {
   if(entry.isIntersecting) {
@@ -518,6 +696,29 @@ const observer = new IntersectionObserver(entries => {
 document.querySelectorAll(".reveal").forEach(element => {
  observer.observe(element);
 });
+
+/* 3D MOUSE TILT */
+const tiltCards = document.querySelectorAll("[data-tilt]");
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+if(finePointer){
+ tiltCards.forEach(card => {
+  card.addEventListener("mousemove", event => {
+   const rect = card.getBoundingClientRect();
+   const x = event.clientX - rect.left;
+   const y = event.clientY - rect.top;
+   const rotateY = ((x / rect.width) - 0.5) * 7;
+   const rotateX = ((0.5 - y / rect.height)) * 6;
+
+   card.style.transform =
+    `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+  });
+
+  card.addEventListener("mouseleave", () => {
+   card.style.transform = "";
+  });
+ });
+}
 </script>
 </body>
 </html>
